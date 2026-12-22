@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertiVerify | Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎓 CertiVerify</h2>
+    <p class="side-label">MAIN MENU</p>
+    <a href="/" class="active">▦ Dashboard</a>
+    <a href="#generate">＋ Generate Certificate</a>
+    <a href="#records">▤ Certificate Records</a>
+    <a href="/verify">✓ Verify Certificate</a>
+
+    <div class="sidebar-bottom">
+        <p>Certificate Management System</p>
+        <small>Version 1.0</small>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your Certificate Management Portal</p>
+        </div>
+        <div class="admin-profile">
+            <span>👤</span>
+            <div>
+                <strong>Administrator</strong>
+                <small>Admin Panel</small>
+            </div>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>📄 Total Certificates</span>
+            <h2>{{ total }}</h2>
+            <small>All issued certificates</small>
+        </div>
+
+        <div class="stat-card">
+            <span>✅ Valid Certificates</span>
+            <h2>{{ valid }}</h2>
+            <small>Currently valid</small>
+        </div>
+
+        <div class="stat-card">
+            <span>🚫 Revoked Certificates</span>
+            <h2>{{ revoked }}</h2>
+            <small>Revoked records</small>
+        </div>
+    </section>
+
+    <section class="panel" id="generate">
+        <div class="section-heading">
+            <div>
+                <h2>＋ Generate New Certificate</h2>
+                <p>Enter student and certificate information below.</p>
+            </div>
+        </div>
+
+        <form action="/add" method="POST">
+
+            <h3>Student Information</h3>
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Student Full Name *</label>
+                    <input name="student_name" required placeholder="Enter full name">
+                </div>
+
+                <div class="field">
+                    <label>USN *</label>
+                    <input name="usn" required placeholder="Enter USN">
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="student@email.com">
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input name="phone" placeholder="Enter phone number">
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <select name="department">
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>ISE</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Semester</label>
+                    <select name="semester">
+                        <option value="">Select Semester</option>
+                        <option>1st Semester</option>
+                        <option>2nd Semester</option>
+                        <option>3rd Semester</option>
+                        <option>4th Semester</option>
+                        <option>5th Semester</option>
+                        <option>6th Semester</option>
+                        <option>7th Semester</option>
+                        <option>8th Semester</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Academic Year</label>
+                    <input name="academic_year" placeholder="2026-2027">
+                </div>
+
+                <div class="field">
+                    <label>Course</label>
+                    <input name="course" placeholder="B.E Computer Science">
+                </div>
+            </div>
+
+            <h3>Certificate Information</h3>
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Certificate Title *</label>
+                    <input name="title" required placeholder="Python Programming">
+                </div>
+
+                <div class="field">
+                    <label>Certificate Category</label>
+                    <select name="category">
+                        <option value="">Select Category</option>
+                        <option>Technical</option>
+                        <option>Academic</option>
+                        <option>Internship</option>
+                        <option>Workshop</option>
+                        <option>Achievement</option>
+                        <option>Participation</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Institution Name</label>
+                    <input name="institution" placeholder="College or institution">
+                </div>
+
+                <div class="field">
+                    <label>Issuing Authority</label>
+                    <input name="authority" placeholder="Authorized person">
+                </div>
+
+                <div class="field">
+                    <label>Issue Date</label>
+                    <input type="date" name="issue_date">
+                </div>
+
+                <div class="field">
+                    <label>Expiry Date</label>
+                    <input type="date" name="expiry_date">
+                </div>
+
+                <div class="field">
+                    <label>Grade / Percentage</label>
+                    <input name="grade" placeholder="A+ / 90%">
+                </div>
+
+                <div class="field">
+                    <label>Skills / Achievements</label>
+                    <input name="skills" placeholder="Python, HTML, CSS">
+                </div>
+
+                <div class="field full-width">
+                    <label>Certificate Description</label>
+                    <textarea name="description" rows="4"
+                    placeholder="Enter certificate description..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Generate Certificate →
+            </button>
+
+        </form>
+    </section>
+
+    <section class="panel" id="records">
+        <div class="section-heading">
+            <div>
+                <h2>Certificate Records</h2>
+                <p>Manage and view issued certificates.</p>
+            </div>
+        </div>
+
+        <input type="search" id="searchInput"
+        class="search-box"
+        placeholder="Search by student name, USN, ID or title...">
+
+        <div class="table-wrapper">
+            <table id="certificateTable">
+                <thead>
+                    <tr>
+                        <th>Certificate ID</th>
+                        <th>Student Name</th>
+                        <th>USN</th>
+                        <th>Title</th>
+                        <th>Issue Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in certificates %}
+                    <tr>
+                        <td>{{ c.certificate_id }}</td>
+                        <td>{{ c.student_name }}</td>
+                        <td>{{ c.usn }}</td>
+                        <td>{{ c.title }}</td>
+                        <td>{{ c.issue_date or '-' }}</td>
+                        <td>
+                            <span class="status {{ 'valid' if c.status == 'Valid' else 'revoked' }}">
+                                {{ c.status }}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <a href="/pdf/{{ c.certificate_id }}" class="action-link">PDF</a>
+                            <a href="/verify" class="action-link">Verify</a>
+
+                            {% if c.status == 'Valid' %}
+                            <form action="/revoke/{{ c.certificate_id }}"
+                            method="POST" class="inline-form"
+                            onsubmit="return confirm('Revoke this certificate?')">
+                                <button class="danger-btn">Revoke</button>
+                            </form>
+                            {% endif %}
+
+                            <form action="/delete/{{ c.certificate_id }}"
+                            method="POST" class="inline-form"
+                            onsubmit="return confirm('Delete this certificate?')">
+                                <button class="danger-btn">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No certificates created yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 CertiVerify | Certificate Verification Portal
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

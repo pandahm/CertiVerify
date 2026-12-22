@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate | CertiVerify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="verify-page">
+    <div class="verify-card">
+
+        <h1>🎓 CertiVerify</h1>
+        <p class="subtitle">Certificate Verification Portal</p>
+
+        <div class="verify-icon">✓</div>
+        <h2>Verify Your Certificate</h2>
+        <p>Enter your unique certificate ID below.</p>
+
+        <form action="/verify" method="POST">
+            <input
+                type="text"
+                name="certificate_id"
+                placeholder="Example: CV-1234567890"
+                required
+            >
+            <button type="submit" class="primary-btn">
+                Verify Certificate
+            </button>
+        </form>
+
+        {% if searched %}
+            {% if certificate %}
+                <div class="result-card">
+                    <h3>Certificate Details</h3>
+
+                    <p><strong>Certificate ID:</strong> {{ certificate.certificate_id }}</p>
+                    <p><strong>Student:</strong> {{ certificate.student_name }}</p>
+                    <p><strong>USN:</strong> {{ certificate.usn }}</p>
+                    <p><strong>Certificate:</strong> {{ certificate.title }}</p>
+                    <p><strong>Department:</strong> {{ certificate.department }}</p>
+                    <p><strong>Institution:</strong> {{ certificate.institution }}</p>
+                    <p><strong>Issue Date:</strong> {{ certificate.issue_date or '-' }}</p>
+
+                    {% if certificate.status == 'Valid' %}
+                        <div class="status valid">✓ Valid Certificate</div>
+                    {% else %}
+                        <div class="status revoked">✕ Revoked Certificate</div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="result-card">
+                    <h3 class="not-found">Certificate Not Found</h3>
+                    <p>Please check the certificate ID and try again.</p>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Dashboard</a>
+
+    </div>
+</div>
+
+</body>
+</html>
